@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" role="img" aria-labelledby="title">
+  <title>Floor plan placeholder</title>
+  <rect width="800" height="500" fill="#f8fafc"/>
+  <g fill="none" stroke="#64748b" stroke-width="4">
+    <path d="M80 70h260v150H80zM340 70h360v150H340zM80 220h180v210H80zM260 220h220v210H260zM480 220h220v210H480z"/>
+    <path d="M130 150h80M420 150h100M140 320h70M540 320h80"/>
+  </g>
+  <text x="400" y="475" text-anchor="middle" fill="#475569" font-family="Arial, sans-serif" font-size="24">Floor plan preview</text>
+</svg>

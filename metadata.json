@@ -1,0 +1,6 @@
+{
+  "name": "PropertyHub Real Estate SaaS",
+  "description": "Multi-tenant Real Estate SaaS platform for agencies worldwide with property management, CRM, analytics, and billing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
