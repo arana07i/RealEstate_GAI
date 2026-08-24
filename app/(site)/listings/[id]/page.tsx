@@ -185,11 +185,10 @@ export default async function ListingDetailPage({ params }: PageProps) {
 <RelatedProperties />
 
             <p className="mt-8 text-sm text-text-secondary">Listed on {formatDate(listing.created_at)}</p>
-            </div>
           </div>
 
           <div className="hidden lg:block">
-            <div className="sticky top-20">
+            <div className="sticky top-24">
               <ScheduleVisitSidebar propertyId={listing.id} agencyId={listing.agency_id} />
             </div>
           </div>
@@ -198,17 +197,18 @@ export default async function ListingDetailPage({ params }: PageProps) {
         <section id="schedule-visit" className="mt-12 lg:hidden">
           <ScheduleVisitSidebar propertyId={listing.id} agencyId={listing.agency_id} />
         </section>
+      </div>
 
-        <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-surface-card p-4 lg:hidden">
-          <div className="flex gap-3">
-            <a href="#schedule-visit" className="btn btn-primary flex-1 text-center">
-              Schedule Visit
-            </a>
-            <a href="#property-actions" className="btn btn-outline flex w-12 items-center justify-center" aria-label="Go to save property actions">
-              <Heart size={20} />
-            </a>
-          </div>
+      <div className="fixed bottom-0 left-0 right-0 z-40 border-t border-border bg-surface-card p-4 lg:hidden">
+        <div className="flex gap-3">
+          <a href="#schedule-visit" className="btn btn-primary flex-1 text-center font-semibold">
+            Schedule Visit
+          </a>
+          <a href="#property-actions" className="btn btn-outline flex w-12 items-center justify-center" aria-label="Go to save property actions">
+            <Heart size={20} />
+          </a>
         </div>
-      </article>
-    );
+      </div>
+    </article>
+  );
 }

@@ -3,54 +3,114 @@
 
 @custom-variant dark (&:is(.dark *));
 
+@theme {
+  --color-primary: var(--color-primary);
+  --color-primary-dark: var(--color-primary-dark);
+  --color-primary-light: var(--color-primary-light);
+  --color-primary-foreground: var(--color-primary-foreground);
+
+  --color-accent: var(--color-accent);
+  --color-accent-hover: var(--color-accent-hover);
+  --color-accent-foreground: var(--color-accent-foreground);
+  --color-accent-soft: var(--color-accent-soft);
+
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-card: var(--color-surface-card);
+  --color-surface-hover: var(--color-surface-hover);
+  --color-surface-active: var(--color-surface-active);
+  --color-surface-subtle: var(--color-surface-subtle);
+
+  --color-text-primary: var(--color-text-primary);
+  --color-text-secondary: var(--color-text-secondary);
+  --color-text-tertiary: var(--color-text-tertiary);
+  --color-text-muted: var(--color-text-muted);
+  --color-text-disabled: var(--color-text-disabled);
+
+  --color-border-default: var(--color-border-default);
+  --color-border-subtle: var(--color-border-subtle);
+  --color-border-hover: var(--color-border-hover);
+  --color-border-strong: var(--color-border-strong);
+  --color-border: var(--color-border);
+
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-foreground);
+  --color-card: var(--color-card);
+  --color-card-foreground: var(--color-card-foreground);
+  --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-muted-foreground);
+  --color-destructive: var(--color-destructive);
+  --color-destructive-foreground: var(--color-destructive-foreground);
+  --color-input: var(--color-input);
+  --color-ring: var(--color-ring);
+
+  --color-sidebar: var(--color-sidebar);
+  --color-sidebar-foreground: var(--color-sidebar-foreground);
+  --color-sidebar-primary: var(--color-sidebar-primary);
+  --color-sidebar-primary-foreground: var(--color-sidebar-primary-foreground);
+  --color-sidebar-accent: var(--color-sidebar-accent);
+  --color-sidebar-accent-foreground: var(--color-sidebar-accent-foreground);
+  --color-sidebar-border: var(--color-sidebar-border);
+  --color-sidebar-ring: var(--color-sidebar-ring);
+
+  --color-success: var(--color-success);
+  --color-success-bg: var(--color-success-bg);
+  --color-warning: var(--color-warning);
+  --color-warning-bg: var(--color-warning-bg);
+  --color-error: var(--color-error);
+  --color-error-bg: var(--color-error-bg);
+  --color-info: var(--color-info);
+  --color-info-bg: var(--color-info-bg);
+}
+
 @layer base {
   :root {
     /* ── Brand / Accent Colors ── */
-    --color-primary: #2563EB;
-    --color-primary-dark: #1D4ED8;
-    --color-primary-light: #3B82F6;
-    --color-accent: #F59E0B;
-    --color-accent-hover: #FBBF24;
-    --color-accent-foreground: #0A0A0A;
-    --color-accent-soft: #F59E0B;
+    --color-primary: #1e3a8a;
+    --color-primary-dark: #172554;
+    --color-primary-light: #2563eb;
+    --color-primary-foreground: #ffffff;
+    --color-accent: #d97706;
+    --color-accent-hover: #b45309;
+    --color-accent-foreground: #ffffff;
+    --color-accent-soft: #fef3c7;
 
-    /* ── Surface Colors (deep dark theme) ── */
-    --color-surface: #09090B;
-    --color-surface-elevated: #111827;
-    --color-surface-card: #161B22;
-    --color-surface-hover: #1E293B;
-    --color-surface-active: #334155;
-    --color-surface-subtle: #0D0D0F;
+    /* ── Surface Colors (clean, modern light theme) ── */
+    --color-surface: #f8fafc;
+    --color-surface-elevated: #ffffff;
+    --color-surface-card: #ffffff;
+    --color-surface-hover: #f1f5f9;
+    --color-surface-active: #e2e8f0;
+    --color-surface-subtle: #f8fafc;
 
     /* ── Text Colors ── */
-    --color-text-primary: #F8FAFC;
-    --color-text-secondary: #94A3B8;
-    --color-text-tertiary: #64748B;
-    --color-text-muted: #94A3B8;
-    --color-text-disabled: #475569;
+    --color-text-primary: #0f172a;
+    --color-text-secondary: #475569;
+    --color-text-tertiary: #94a3b8;
+    --color-text-muted: #64748b;
+    --color-text-disabled: #cbd5e1;
 
     /* ── Border Colors ── */
-    --color-border-default: rgba(255, 255, 255, 0.08);
-    --color-border-subtle: rgba(255, 255, 255, 0.05);
-    --color-border-hover: rgba(255, 255, 255, 0.12);
-    --color-border-strong: rgba(255, 255, 255, 0.15);
+    --color-border-default: #e2e8f0;
+    --color-border-subtle: #f1f5f9;
+    --color-border-hover: #cbd5e1;
+    --color-border-strong: #94a3b8;
 
     /* ── Status Colors ── */
-    --color-success: #22c55e;
-    --color-success-bg: rgba(34, 197, 94, 0.12);
-    --color-warning: #f59e0b;
-    --color-warning-bg: rgba(245, 158, 11, 0.12);
-    --color-error: #ef4444;
-    --color-error-bg: rgba(239, 68, 68, 0.12);
-    --color-info: #3b82f6;
-    --color-info-bg: rgba(59, 130, 246, 0.12);
+    --color-success: #16a34a;
+    --color-success-bg: #dcfce7;
+    --color-warning: #d97706;
+    --color-warning-bg: #fef3c7;
+    --color-error: #dc2626;
+    --color-error-bg: #fee2e2;
+    --color-info: #0284c7;
+    --color-info-bg: #e0f2fe;
 
-    /* ── Legacy mappings for backward compatibility ── */
+    /* ── Component mappings ── */
     --color-background: var(--color-surface);
     --color-foreground: var(--color-text-primary);
     --color-card: var(--color-surface-card);
     --color-card-foreground: var(--color-text-primary);
-    --color-primary-foreground: #ffffff;
     --color-secondary: var(--color-surface-hover);
     --color-secondary-foreground: var(--color-text-primary);
     --color-muted: var(--color-surface-hover);
@@ -59,46 +119,46 @@
     --color-destructive-foreground: #ffffff;
     --color-border: var(--color-border-default);
     --color-input: var(--color-border-default);
-    --color-ring: var(--color-primary-light);
+    --color-ring: var(--color-accent);
 
     /* ── Sidebar ── */
     --color-sidebar: var(--color-surface-elevated);
     --color-sidebar-foreground: var(--color-text-primary);
-    --color-sidebar-primary: var(--color-primary-light);
-    --color-sidebar-primary-foreground: #0a0a0a;
+    --color-sidebar-primary: var(--color-accent);
+    --color-sidebar-primary-foreground: #ffffff;
     --color-sidebar-accent: var(--color-surface-hover);
     --color-sidebar-accent-foreground: var(--color-text-primary);
-    --color-sidebar-border: var(--color-border-subtle);
-    --color-sidebar-ring: var(--color-primary-light);
+    --color-sidebar-border: var(--color-border-default);
+    --color-sidebar-ring: var(--color-accent);
 
     /* ── Charts ── */
-    --color-chart-1: var(--color-primary-light);
-    --color-chart-2: var(--color-accent);
-    --color-chart-3: #a78bfa;
-    --color-chart-4: #f59e0b;
+    --color-chart-1: #2563eb;
+    --color-chart-2: #d97706;
+    --color-chart-3: #8b5cf6;
+    --color-chart-4: #10b981;
     --color-chart-5: #ef4444;
 
     /* ── Typography ── */
-    --font-heading: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
-    --font-body: "Inter", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-body: var(--font-sans), system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
     --font-mono: "JetBrains Mono", "Fira Code", "SF Mono", monospace;
 
     /* ── Font Sizes ── */
     --font-size-display: 4.5rem;
     --font-size-display-lg: 5.5rem;
-    --font-size-hero: 4rem;
-    --font-size-hero-lg: 5rem;
-    --font-size-section: 3rem;
-    --font-size-card: 1.5rem;
-    --font-size-body: 1.125rem;
+    --font-size-hero: 3.5rem;
+    --font-size-hero-lg: 4.5rem;
+    --font-size-section: 2.25rem;
+    --font-size-card: 1.25rem;
+    --font-size-body: 1rem;
     --font-size-sm: 0.875rem;
     --font-size-xs: 0.75rem;
 
     /* ── Line Heights ── */
-    --line-height-display: 1;
-    --line-height-hero: 1.05;
-    --line-height-section: 1.15;
-    --line-height-card: 1.3;
+    --line-height-display: 1.05;
+    --line-height-hero: 1.1;
+    --line-height-section: 1.2;
+    --line-height-card: 1.35;
     --line-height-body: 1.6;
     --line-height-sm: 1.5;
 
@@ -107,25 +167,6 @@
     --font-weight-medium: 500;
     --font-weight-semibold: 600;
     --font-weight-bold: 700;
-
-    /* ── Spacing Scale ── */
-    --spacing-0: 0px;
-    --spacing-1: 4px;
-    --spacing-2: 8px;
-    --spacing-3: 12px;
-    --spacing-4: 16px;
-    --spacing-5: 20px;
-    --spacing-6: 24px;
-    --spacing-7: 28px;
-    --spacing-8: 32px;
-    --spacing-9: 36px;
-    --spacing-10: 40px;
-    --spacing-11: 44px;
-    --spacing-12: 48px;
-    --spacing-14: 56px;
-    --spacing-16: 64px;
-    --spacing-20: 80px;
-    --spacing-24: 96px;
 
     /* ── Border Radius ── */
     --radius-xs: 4px;
@@ -137,27 +178,97 @@
     --radius-3xl: 24px;
     --radius-full: 9999px;
 
-    /* ── Shadows (soft, layered, premium) ── */
+    /* ── Shadows ── */
+    --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.08), 0 1px 2px -1px rgb(0 0 0 / 0.05);
+    --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.07), 0 2px 4px -2px rgb(0 0 0 / 0.05);
+    --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.08), 0 4px 6px -4px rgb(0 0 0 / 0.04);
+    --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.08), 0 8px 10px -6px rgb(0 0 0 / 0.04);
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.15);
+    --shadow-glow: 0 0 20px rgba(217, 119, 6, 0.15);
+    --shadow-glow-lg: 0 0 40px rgba(217, 119, 6, 0.2);
+    --shadow-inner: inset 0 1px 2px 0 rgb(0 0 0 / 0.05);
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.05), 0 1px 2px -1px rgb(0 0 0 / 0.03);
+    --shadow-card-hover: 0 10px 25px -3px rgb(0 0 0 / 0.08), 0 4px 6px -2px rgb(0 0 0 / 0.04);
+  }
+
+  .dark {
+    /* ── Brand / Accent Colors (Dark Mode) ── */
+    --color-primary: #3b82f6;
+    --color-primary-dark: #1d4ed8;
+    --color-primary-light: #60a5fa;
+    --color-primary-foreground: #0a0a0a;
+    --color-accent: #f59e0b;
+    --color-accent-hover: #fbbf24;
+    --color-accent-foreground: #0a0a0a;
+    --color-accent-soft: rgba(245, 158, 11, 0.15);
+
+    /* ── Surface Colors (refined dark mode) ── */
+    --color-surface: #090d16;
+    --color-surface-elevated: #0f1626;
+    --color-surface-card: #141c2e;
+    --color-surface-hover: #1e293b;
+    --color-surface-active: #334155;
+    --color-surface-subtle: #090d16;
+
+    /* ── Text Colors ── */
+    --color-text-primary: #f8fafc;
+    --color-text-secondary: #94a3b8;
+    --color-text-tertiary: #64748b;
+    --color-text-muted: #94a3b8;
+    --color-text-disabled: #475569;
+
+    /* ── Border Colors ── */
+    --color-border-default: rgba(255, 255, 255, 0.1);
+    --color-border-subtle: rgba(255, 255, 255, 0.05);
+    --color-border-hover: rgba(255, 255, 255, 0.18);
+    --color-border-strong: rgba(255, 255, 255, 0.25);
+
+    /* ── Status Colors ── */
+    --color-success: #22c55e;
+    --color-success-bg: rgba(34, 197, 94, 0.15);
+    --color-warning: #f59e0b;
+    --color-warning-bg: rgba(245, 158, 11, 0.15);
+    --color-error: #ef4444;
+    --color-error-bg: rgba(239, 68, 68, 0.15);
+    --color-info: #38bdf8;
+    --color-info-bg: rgba(56, 189, 248, 0.15);
+
+    /* ── Component mappings ── */
+    --color-background: var(--color-surface);
+    --color-foreground: var(--color-text-primary);
+    --color-card: var(--color-surface-card);
+    --color-card-foreground: var(--color-text-primary);
+    --color-secondary: var(--color-surface-hover);
+    --color-secondary-foreground: var(--color-text-primary);
+    --color-muted: var(--color-surface-hover);
+    --color-muted-foreground: var(--color-text-secondary);
+    --color-destructive: var(--color-error);
+    --color-destructive-foreground: #ffffff;
+    --color-border: var(--color-border-default);
+    --color-input: var(--color-border-default);
+    --color-ring: var(--color-accent);
+
+    /* ── Sidebar ── */
+    --color-sidebar: var(--color-surface-elevated);
+    --color-sidebar-foreground: var(--color-text-primary);
+    --color-sidebar-primary: var(--color-accent);
+    --color-sidebar-primary-foreground: #0a0a0a;
+    --color-sidebar-accent: var(--color-surface-hover);
+    --color-sidebar-accent-foreground: var(--color-text-primary);
+    --color-sidebar-border: var(--color-border-subtle);
+    --color-sidebar-ring: var(--color-accent);
+
+    /* ── Shadows (Dark Mode) ── */
     --shadow-xs: 0 1px 2px 0 rgb(0 0 0 / 0.3);
     --shadow-sm: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
     --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.3), 0 2px 4px -2px rgb(0 0 0 / 0.2);
     --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.3), 0 4px 6px -4px rgb(0 0 0 / 0.2);
     --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.3), 0 8px 10px -6px rgb(0 0 0 / 0.2);
-    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.4);
-    --shadow-glow: 0 0 20px rgba(245, 158, 11, 0.15);
-    --shadow-glow-lg: 0 0 40px rgba(245, 158, 11, 0.2);
-    --shadow-inner: inset 0 1px 2px 0 rgb(0 0 0 / 0.3);
-    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.2), 0 1px 2px -1px rgb(0 0 0 / 0.15);
-    --shadow-card-hover: 0 4px 12px 0 rgb(0 0 0 / 0.25), 0 2px 4px -2px rgb(0 0 0 / 0.2);
-
-    /* ── Animations ── */
-    --animate-fade-in: fade-in 0.2s ease-out;
-    --animate-fade-in-up: fade-in-up 0.3s ease-out;
-    --animate-slide-in: slide-in 0.2s ease-out;
-    --animate-scale-in: scale-in 0.2s ease-out;
-    --animate-shimmer: shimmer 2s infinite;
-    --animate-pulse-slow: pulse-slow 3s infinite;
-    --animate-spin-slow: spin 3s linear infinite;
+    --shadow-2xl: 0 25px 50px -12px rgb(0 0 0 / 0.5);
+    --shadow-card: 0 1px 3px 0 rgb(0 0 0 / 0.3), 0 1px 2px -1px rgb(0 0 0 / 0.2);
+    --shadow-card-hover: 0 8px 24px 0 rgb(0 0 0 / 0.4), 0 2px 6px -2px rgb(0 0 0 / 0.3);
+  }
 
     html {
       scroll-behavior: smooth;
@@ -785,7 +896,6 @@
   ::-webkit-scrollbar-thumb:hover {
     background: var(--color-border-hover);
   }
-}
 
 @layer utilities {
   /* ── Container Queries ── */

@@ -2,19 +2,16 @@
 
 import { forwardRef } from "react";
 import { motion } from "framer-motion";
+import type { HTMLMotionProps } from "framer-motion";
 import { cn } from "@/lib/utils";
 import type { VariantProps } from "class-variance-authority";
 import { buttonVariants } from "./button-variants";
 
-export interface ButtonProps extends VariantProps<typeof buttonVariants> {
+export interface ButtonProps extends Omit<HTMLMotionProps<"button">, "ref">, VariantProps<typeof buttonVariants> {
   className?: string;
   loading?: boolean;
   disabled?: boolean;
-  onClick?: (e: React.MouseEvent<HTMLButtonElement>) => void;
   children?: React.ReactNode;
-  type?: "button" | "submit" | "reset";
-  "aria-label"?: string;
-  "aria-describedby"?: string;
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(

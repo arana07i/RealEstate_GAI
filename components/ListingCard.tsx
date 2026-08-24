@@ -188,7 +188,7 @@ const ListingCard = ({ listing, onFavoriteToggle }: ListingCardProps) => {
           <motion.button
             type="button"
             onClick={handleFavoriteClick}
-            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/80 text-primary opacity-0 backdrop-blur-sm transition-all hover:bg-white focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent group-hover:opacity-100"
+            className="absolute right-3 top-3 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/90 text-slate-800 opacity-90 sm:opacity-0 backdrop-blur-sm transition-all hover:bg-white focus-visible:opacity-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent sm:group-hover:opacity-100 shadow-md"
             aria-label={isFavorited ? 'Remove from favorites' : 'Add to favorites'}
             aria-pressed={isFavorited}
             whileHover={{ scale: 1.1 }}
@@ -201,14 +201,14 @@ const ListingCard = ({ listing, onFavoriteToggle }: ListingCardProps) => {
               <Heart
                 size={18}
                 fill={isFavorited ? 'currentColor' : 'none'}
-                className={isAnimating ? 'text-red-500' : 'group-hover:text-red-500'}
+                className={isAnimating || isFavorited ? 'text-red-500 fill-red-500' : 'text-slate-700 hover:text-red-500'}
               />
             </motion.div>
           </motion.button>
 
           {listing.energy_rating && !isSold && (
             <div className="absolute right-3 bottom-3 w-8 h-8 rounded-full bg-white/90 backdrop-blur-sm flex items-center justify-center shadow-md">
-              <span className="text-sm font-bold text-primary">{listing.energy_rating}</span>
+              <span className="text-xs font-bold text-slate-800">{listing.energy_rating}</span>
             </div>
           )}
         </div>

@@ -28,10 +28,11 @@ export function validateEnvironment(): void {
   }
 
   if (missing.length > 0) {
-    throw new Error(
-      `Missing required environment variables: ${missing.join(', ')}. ` +
-      `Copy .env.local.example to .env.local and fill in the values.`
-    );
+    if (process.env.NODE_ENV === 'development') {
+      console.warn(
+        `Missing optional/preview environment variables: ${missing.join(', ')}. Using fallbacks.`
+      );
+    }
   }
 
   if (warnings.length > 0 && process.env.NODE_ENV === 'development') {

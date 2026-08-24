@@ -1,10 +1,8 @@
 'use client';
 
-import Link from 'next/link';
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Shield, Award, Users, TrendingUp, Home as HomeIcon, ArrowRight, ChevronDown } from 'lucide-react';
+import { Shield, Award, Users, TrendingUp, Home as HomeIcon, ChevronDown } from 'lucide-react';
 import { useState, useEffect } from 'react';
-import { buttonVariants } from '@/components/ui/button-variants';
 import { SearchFilter } from '@/components/SearchFilter';
 
 const stats = [
@@ -148,34 +146,34 @@ export function HeroSection() {
   const backgroundY = useTransform(scrollY, [0, 500], [0, 150]);
 
   return (
-    <section className="relative flex min-h-[87vh] items-center pt-24 sm:pt-28 overflow-hidden">
+    <section className="relative flex min-h-[85vh] flex-col justify-center pt-24 sm:pt-28 pb-16 overflow-hidden">
       <motion.div
         style={{ y: backgroundY }}
-        className="absolute inset-0 z-0"
+        className="absolute inset-0 z-0 pointer-events-none"
       >
-        <div className="absolute inset-0 bg-gradient-to-br from-surface via-surface-elevated to-surface-card" />
-        <div className="absolute inset-0 bg-[url('/images/hero.jpg')] bg-cover bg-center opacity-10" />
-        <div className="absolute inset-0 bg-gradient-to-t from-surface/90 via-surface/60 to-transparent" />
+        <div className="absolute inset-0 bg-gradient-to-b from-surface via-surface-elevated to-surface" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(217,119,6,0.08),transparent_50%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(37,99,235,0.08),transparent_50%)]" />
         
         <motion.div
           className="absolute top-20 -left-40 h-96 w-96 rounded-full bg-accent/10 blur-3xl"
-          animate={{ scale: [1, 1.3, 1], x: [-20, 20, -20] }}
+          animate={{ scale: [1, 1.2, 1], x: [-15, 15, -15] }}
           transition={{ duration: 15, repeat: Infinity }}
         />
         <motion.div
-          className="absolute -bottom-40 -right-20 h-80 w-80 rounded-full bg-primary/20 blur-3xl"
-          animate={{ scale: [1.2, 1, 1.2], y: [-20, 20, -20] }}
+          className="absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
+          animate={{ scale: [1.1, 1, 1.1], y: [-15, 15, -15] }}
           transition={{ duration: 12, repeat: Infinity }}
         />
       </motion.div>
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 py-10">
-        <div className="max-w-3xl">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+        <div className="mx-auto max-w-3xl text-center">
           <motion.div
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6 }}
-            className="inline-flex items-center gap-2 rounded-full bg-white/5 px-4 py-2 text-xs font-semibold uppercase tracking-wider text-accent backdrop-blur border border-border-default"
+            transition={{ duration: 0.5 }}
+            className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent border border-accent/20"
           >
             <Shield size={14} />
             Premium Real Estate Platform
@@ -184,49 +182,32 @@ export function HeroSection() {
           <motion.h1
             initial={false}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.1 }}
-            className="mt-8 text-5xl font-bold leading-tight tracking-tight text-text-primary sm:text-6xl lg:text-7xl"
+            transition={{ duration: 0.6, delay: 0.1 }}
+            className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-text-primary"
           >
-            Find Your <span className="text-gradient-accent">Perfect Property</span>
+            Find Your <span className="bg-gradient-to-r from-accent to-amber-500 bg-clip-text text-transparent">Perfect Property</span>
           </motion.h1>
 
           <motion.p
             initial={false}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-6 max-w-xl text-lg text-text-secondary"
+            className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto"
           >
             Discover handpicked luxury properties in prime locations worldwide. From exclusive villas to premium apartments with world-class amenities.
           </motion.p>
+        </div>
 
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.25 }}
-            className="mt-10 flex flex-wrap gap-4"
-          >
-            <Link href="/onboarding">
-              <span className={buttonVariants({ variant: 'premium', size: 'lg' })}>
-                Start Free Trial
-                <ArrowRight size={18} />
-              </span>
-            </Link>
-            <Link href="#listings">
-              <span className={buttonVariants({ variant: 'outline', size: 'lg' })}>
-                Browse Properties
-              </span>
-            </Link>
-          </motion.div>
+        <motion.div
+          initial={false}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.6, delay: 0.3 }}
+          className="mt-10 mx-auto max-w-5xl"
+        >
+          <SearchFilter />
+        </motion.div>
 
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-            className="mt-12 max-w-2xl"
-          >
-            <SearchFilter />
-          </motion.div>
-
+        <div className="mt-8 mx-auto max-w-5xl">
           <FeaturedLocations />
           <StatsGrid />
         </div>

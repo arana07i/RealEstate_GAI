@@ -110,7 +110,7 @@ export const Header = () => {
               <Link
                 href={link.href}
                 className={`relative text-sm font-medium transition-all duration-300 hover:text-accent ${
-                  isActive(link.href) ? 'text-accent' : isScrolledOrNotHome ? 'text-text-secondary' : 'text-white/80'
+                  isActive(link.href) ? 'text-accent' : 'text-text-secondary hover:text-text-primary'
                 }`}
               >
                 {link.label}

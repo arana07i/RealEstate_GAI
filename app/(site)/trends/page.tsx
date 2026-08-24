@@ -7,8 +7,8 @@ export const dynamic = 'force-dynamic';
 function Stat({ label, value }: { label: string; value: string }) {
   return (
     <div className="rounded-2xl border border-border-default bg-surface-card p-5">
-      <p className="text-sm text-muted-foreground">{label}</p>
-      <p className="mt-1 text-2xl font-semibold text-primary">{value}</p>
+      <p className="text-sm text-text-secondary">{label}</p>
+      <p className="mt-1 text-2xl font-bold text-accent">{value}</p>
     </div>
   );
 }
@@ -18,10 +18,10 @@ export default async function TrendsPage() {
 
   if (summary.totalListings === 0) {
     return (
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
         <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Price Trends</h1>
-          <p className="mt-4 text-lg text-muted-foreground">Review market data calculated from verified listing records.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Price Trends</h1>
+          <p className="mt-4 text-base sm:text-lg text-text-secondary">Review market data calculated from verified listing records.</p>
         </div>
         <section className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border-default bg-surface-card">
           <EmptyState icon="document" title="No listing data available" description="Add active listings to generate price-trend analytics." action={{ label: 'Browse properties', href: '/#listings' }} />
@@ -31,10 +31,10 @@ export default async function TrendsPage() {
   }
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Price Trends</h1>
-        <p className="mt-4 text-lg text-muted-foreground">
+        <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Price Trends</h1>
+        <p className="mt-4 text-base sm:text-lg text-text-secondary">
           Calculated from {summary.totalListings} active listing record(s) in the live inventory. {!summary.hasEnoughData && 'More listings are needed before monthly and location trends become statistically meaningful.'}
         </p>
       </div>

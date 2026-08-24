@@ -29,13 +29,13 @@ export default function MortgageCalculatorPage() {
   }, [propertyPrice, downPayment, interestRate, tenure]);
 
   return (
-    <div className="mx-auto max-w-4xl px-6 py-12">
+    <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Mortgage Calculator</h1>
-        <p className="mt-4 text-lg text-muted-foreground">Calculate your monthly mortgage payments for any property</p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Mortgage Calculator</h1>
+        <p className="mt-4 text-base sm:text-lg text-text-secondary">Calculate your monthly mortgage payments for any property</p>
       </div>
 
-      <Card className="mt-12">
+      <Card className="mt-12 bg-surface-card border-border-default shadow-sm">
         <CardHeader>
           <CardTitle>Calculate Your Mortgage</CardTitle>
         </CardHeader>

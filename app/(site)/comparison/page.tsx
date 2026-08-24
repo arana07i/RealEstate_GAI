@@ -19,10 +19,10 @@ export default async function ComparisonPage() {
   }));
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Property Comparison</h1>
-        <p className="mt-4 text-lg text-muted-foreground">Compare properties side by side to find your perfect match</p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Property Comparison</h1>
+        <p className="mt-4 text-base sm:text-lg text-text-secondary">Compare properties side by side to find your perfect match</p>
       </div>
 
       {properties.length === 0 ? (

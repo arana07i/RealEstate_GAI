@@ -172,15 +172,15 @@ export function SearchFilter() {
 
       <form
         onSubmit={handleSubmit}
-        className={`${isMobileOpen ? 'grid' : 'hidden lg:grid'} gap-4 sm:grid-cols-2 lg:grid-cols-4`}
+        className={`${isMobileOpen ? 'grid' : 'hidden lg:grid'} gap-4 sm:grid-cols-2 lg:grid-cols-5`}
         aria-label="Search and filter properties"
       >
         <div className="relative sm:col-span-2 lg:col-span-1">
-<label htmlFor="location" className="label text-muted-foreground">
-             Location
-           </label>
-           <div className="relative">
-             <MapPin size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+          <label htmlFor="location" className="label text-text-secondary text-xs font-medium">
+            Location
+          </label>
+          <div className="relative">
+            <MapPin size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
             <input
               id="location"
               name="location"
@@ -190,29 +190,29 @@ export function SearchFilter() {
               onFocus={() => setShowSuggestions(true)}
               onBlur={() => setTimeout(() => setShowSuggestions(false), 200)}
               placeholder="Search location..."
-              className="input pl-10 rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50"
+              className="input pl-10 rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50 text-sm"
               autoComplete="off"
             />
           </div>
 
           <AnimatePresence>
             {showSuggestions && locationSuggestions.length > 0 && (
-<motion.div
-                     initial={{ opacity: 0, y: -10 }}
-                     animate={{ opacity: 1, y: 0 }}
-                     exit={{ opacity: 0, y: -10 }}
-                     className="absolute z-20 mt-2 w-full rounded-xl bg-card dark:bg-muted shadow-xl border border-border/50 dark:border-border/50 max-h-60 overflow-y-auto"
-                   >
+              <motion.div
+                initial={{ opacity: 0, y: -10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                className="absolute z-30 mt-2 w-full rounded-xl bg-surface-elevated text-text-primary shadow-xl border border-border-default max-h-60 overflow-y-auto"
+              >
                 {locationSuggestions.map((loc) => (
-<button
-                     key={loc}
-                     type="button"
-                     onClick={() => {
-                       setLocationQuery(loc);
-                       setShowSuggestions(false);
-                     }}
-                     className="w-full px-4 py-2.5 text-left text-sm hover:bg-muted/80 dark:hover:bg-muted/80 transition-colors first:rounded-t-xl last:rounded-b-xl"
-                   >
+                  <button
+                    key={loc}
+                    type="button"
+                    onClick={() => {
+                      setLocationQuery(loc);
+                      setShowSuggestions(false);
+                    }}
+                    className="w-full px-4 py-2.5 text-left text-sm text-text-primary hover:bg-surface-hover hover:text-accent transition-colors first:rounded-t-xl last:rounded-b-xl"
+                  >
                     {loc}
                   </button>
                 ))}
@@ -221,59 +221,59 @@ export function SearchFilter() {
           </AnimatePresence>
         </div>
 
-<div>
-<label htmlFor="minPrice" className="label text-muted-foreground">
-              Min Price ($)
-            </label>
-            <div className="relative">
-              <DollarSign size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-             <input
-               id="minPrice"
-               name="minPrice"
-               type="number"
-               min="0"
-               step="10000"
-               value={minPriceQuery}
-               onChange={(e) => setMinPriceQuery(e.target.value)}
-               placeholder="500,000"
-               className="input pl-10 rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50"
-             />
-           </div>
+        <div>
+          <label htmlFor="minPrice" className="label text-text-secondary text-xs font-medium">
+            Min Price ($)
+          </label>
+          <div className="relative">
+            <DollarSign size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
+            <input
+              id="minPrice"
+              name="minPrice"
+              type="number"
+              min="0"
+              step="10000"
+              value={minPriceQuery}
+              onChange={(e) => setMinPriceQuery(e.target.value)}
+              placeholder="500,000"
+              className="input pl-10 rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50 text-sm"
+            />
+          </div>
         </div>
 
         <div>
-<label htmlFor="maxPrice" className="label text-muted-foreground">
-              Max Price ($)
-            </label>
-            <div className="relative">
-              <DollarSign size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-             <input
-               id="maxPrice"
-               name="maxPrice"
-               type="number"
-               min="0"
-               step="10000"
-               value={maxPriceQuery}
-               onChange={(e) => setMaxPriceQuery(e.target.value)}
-               placeholder="5,000,000"
-               className="input pl-10 rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50"
-             />
-           </div>
+          <label htmlFor="maxPrice" className="label text-text-secondary text-xs font-medium">
+            Max Price ($)
+          </label>
+          <div className="relative">
+            <DollarSign size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
+            <input
+              id="maxPrice"
+              name="maxPrice"
+              type="number"
+              min="0"
+              step="10000"
+              value={maxPriceQuery}
+              onChange={(e) => setMaxPriceQuery(e.target.value)}
+              placeholder="5,000,000"
+              className="input pl-10 rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50 text-sm"
+            />
+          </div>
         </div>
 
         <div>
-<label htmlFor="bedrooms" className="label text-muted-foreground">
-             Bedrooms
-           </label>
-           <div className="relative">
-             <Bed size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
-             <select
-               id="bedrooms"
-               name="bedrooms"
-               value={bedroomsQuery}
-               onChange={(e) => setBedroomsQuery(e.target.value)}
-               className="input pl-10 appearance-none rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50"
-             >
+          <label htmlFor="bedrooms" className="label text-text-secondary text-xs font-medium">
+            Bedrooms
+          </label>
+          <div className="relative">
+            <Bed size={16} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-text-tertiary pointer-events-none" />
+            <select
+              id="bedrooms"
+              name="bedrooms"
+              value={bedroomsQuery}
+              onChange={(e) => setBedroomsQuery(e.target.value)}
+              className="input pl-10 appearance-none rounded-xl focus-visible:ring-2 focus-visible:ring-accent/50 text-sm"
+            >
               <option value="">Any</option>
               <option value="1">1+ Beds</option>
               <option value="2">2+ Beds</option>
@@ -284,35 +284,33 @@ export function SearchFilter() {
           </div>
         </div>
 
-        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1">
-          <Button type="submit" variant="primary" className="flex-1" loading={isPending}>
+        <div className="flex items-end gap-2 sm:col-span-2 lg:col-span-1 pt-2 sm:pt-0">
+          <Button type="submit" variant="primary" className="flex-1 h-[42px] font-semibold" loading={isPending}>
             <Search size={16} /> Search
           </Button>
           {hasFilters && (
-            <Button type="button" variant="ghost" onClick={clearFilters} className="px-3">
+            <Button type="button" variant="ghost" onClick={clearFilters} className="px-3 h-[42px]" title="Clear filters">
               <X size={16} />
             </Button>
           )}
         </div>
       </form>
 
-      <div className="mt-6">
-<p className="text-xs font-semibold uppercase tracking-wider text-muted-foreground mb-2">Popular Searches</p>
-         <div className="flex flex-wrap gap-2">
-           {POPULAR_SEARCHES.map((search) => (
-             <button
-               key={search}
-               type="button"
-               onClick={() => {
-                 setLocationQuery(search);
-                 updateFilters({ location: search, minPrice: '', maxPrice: '', bedrooms: '' });
-               }}
-               className="text-xs px-3 py-1 rounded-full bg-muted dark:bg-muted text-muted-foreground hover:bg-accent/10 hover:text-accent transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-             >
-               {search}
-             </button>
-           ))}
-         </div>
+      <div className="mt-6 flex flex-wrap items-center gap-2">
+        <p className="text-xs font-semibold uppercase tracking-wider text-text-tertiary mr-1">Popular:</p>
+        {POPULAR_SEARCHES.map((search) => (
+          <button
+            key={search}
+            type="button"
+            onClick={() => {
+              setLocationQuery(search);
+              updateFilters({ location: search, minPrice: '', maxPrice: '', bedrooms: '' });
+            }}
+            className="text-xs px-3 py-1 rounded-full bg-surface-hover text-text-secondary hover:bg-accent/15 hover:text-accent border border-border-default transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
+          >
+            {search}
+          </button>
+        ))}
       </div>
     </div>
   );

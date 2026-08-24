@@ -11,10 +11,10 @@ export default async function FavoritesPage() {
 
   if (!user) {
     return (
-      <div className="mx-auto max-w-7xl px-6 py-12">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
         <div className="mx-auto max-w-2xl text-center">
-          <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Saved Properties</h1>
-          <p className="mt-4 text-lg text-muted-foreground">Sign in to view the properties you have saved.</p>
+          <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Saved Properties</h1>
+          <p className="mt-4 text-base sm:text-lg text-text-secondary">Sign in to view the properties you have saved.</p>
         </div>
         <section className="mx-auto mt-12 max-w-3xl rounded-2xl border border-border-default bg-surface-card">
           <EmptyState icon="search" title="Sign in to view saved properties" description="Saved properties are tied to your account." action={{ label: 'Sign in', href: '/auth/login' }} />
@@ -41,10 +41,10 @@ export default async function FavoritesPage() {
     .filter((l): l is Listing => Boolean(l) && !Array.isArray(l));
 
   return (
-    <div className="mx-auto max-w-7xl px-6 py-12">
+    <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 pt-28 pb-16">
       <div className="mx-auto max-w-2xl text-center">
-        <h1 className="text-3xl font-bold tracking-tight text-primary sm:text-4xl">Saved Properties</h1>
-        <p className="mt-4 text-lg text-muted-foreground">Properties you have saved from the live inventory.</p>
+        <h1 className="text-3xl font-extrabold tracking-tight text-text-primary sm:text-4xl">Saved Properties</h1>
+        <p className="mt-4 text-base sm:text-lg text-text-secondary">Properties you have saved from the live inventory.</p>
       </div>
 
       {listings.length === 0 ? (
