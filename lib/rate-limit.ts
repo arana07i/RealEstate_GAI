@@ -93,6 +93,10 @@ export async function checkRateLimit(ip: string, endpoint: string): Promise<Rate
   const redisResult = await checkRateLimitRedis(ip, endpoint);
   if (redisResult) return redisResult;
 
+  if (process.env.NODE_ENV === 'production') {
+    return { available: false, allowed: false, remaining: 0, resetTime: 0 };
+  }
+
   return checkRateLimitMemory(ip, endpoint);
 }
 
