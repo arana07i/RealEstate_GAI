@@ -1,30 +1,38 @@
 'use client';
 
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Shield, Award, Users, TrendingUp, Home as HomeIcon, ChevronDown } from 'lucide-react';
+import { ShieldCheck, Users, Home as HomeIcon, ChevronDown, Sparkles, Zap, ArrowUpRight, Cpu } from 'lucide-react';
 import { useState, useEffect } from 'react';
 import { SearchFilter } from '@/components/SearchFilter';
 
 const stats = [
-  { value: 500, label: 'Properties Sold', icon: HomeIcon, color: 'emerald' },
-  { value: 120, label: 'Happy Families', icon: Users, color: 'accent' },
-  { value: 20, label: 'Years Experience', icon: Award, color: 'blue' },
-  { value: 99, label: 'Satisfaction', icon: TrendingUp, suffix: '%', color: 'indigo' },
+  { value: 580, label: 'Properties Transacted', icon: HomeIcon, color: 'cyan', growth: '+18.4% YoY' },
+  { value: 99, label: 'AI Valuation Accuracy', icon: Cpu, suffix: '%', color: 'amber', growth: 'Neural Model' },
+  { value: 140, label: 'Verified Global Investors', icon: Users, suffix: '+', color: 'emerald', growth: 'Active Nodes' },
+  { value: 24, label: 'Avg Sale Velocity', icon: Zap, suffix: ' Days', color: 'violet', growth: '4x Industry Avg' },
+];
+
+const liveTickerItems = [
+  '⚡ High Demand in Downtown District: +14.2% YoY Price Growth',
+  '🔒 Smart Contract Escrow Activated across 100% of New Listings',
+  '🌐 48 AI Valuations & 3D Tours Generated Today',
+  '📈 Waterfront Yield Projected at 8.7% Net Annual ROI',
 ];
 
 const featuredLocations = [
-  { name: 'Downtown District', count: 120 },
-  { name: 'Waterfront Area', count: 98 },
-  { name: 'City Center', count: 86 },
-  { name: 'Business District', count: 72 },
+  { name: 'Downtown District', count: 120, trend: '+12%' },
+  { name: 'Waterfront Bay', count: 98, trend: '+18%' },
+  { name: 'City Center Hub', count: 86, trend: '+9%' },
+  { name: 'Financial Core', count: 72, trend: '+15%' },
+  { name: 'Silicon Hills', count: 54, trend: '+22%' },
 ];
 
 function AnimatedCounter({ value, suffix = '+' }: { value: number; suffix?: string }) {
   const [count, setCount] = useState(0);
   
   useEffect(() => {
-    const duration = 2000;
-    const steps = 60;
+    const duration = 1500;
+    const steps = 40;
     const increment = value / steps;
     let current = 0;
     
@@ -42,178 +50,181 @@ function AnimatedCounter({ value, suffix = '+' }: { value: number; suffix?: stri
   }, [value]);
   
   return (
-    <motion.span
-      initial={false}
-      animate={{ opacity: 1, scale: 1 }}
-      className="text-3xl font-bold text-text-primary tabular-nums"
-    >
+    <span className="text-2xl sm:text-3xl font-extrabold text-text-primary tabular-nums tracking-tight">
       {count}{suffix}
-    </motion.span>
+    </span>
+  );
+}
+
+function LiveTicker() {
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const timer = setInterval(() => {
+      setIndex((prev) => (prev + 1) % liveTickerItems.length);
+    }, 4000);
+    return () => clearInterval(timer);
+  }, []);
+
+  return (
+    <div className="mx-auto max-w-4xl mb-6 flex items-center justify-center">
+      <div className="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-surface-hover/80 border border-border-default backdrop-blur-md shadow-sm">
+        <span className="flex h-2 w-2 rounded-full bg-cyan-400 animate-ping" />
+        <span className="text-[10px] sm:text-xs font-mono uppercase tracking-widest text-cyan-500 dark:text-cyan-400 font-bold">
+          LIVE TELEMETRY
+        </span>
+        <div className="h-3 w-[1px] bg-border-default" />
+        <motion.span
+          key={index}
+          initial={{ opacity: 0, y: 5 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -5 }}
+          transition={{ duration: 0.3 }}
+          className="text-xs sm:text-sm font-medium text-text-secondary truncate max-w-[280px] sm:max-w-md"
+        >
+          {liveTickerItems[index]}
+        </motion.span>
+      </div>
+    </div>
   );
 }
 
 function StatsGrid() {
-  const colorClasses = {
-    emerald: 'bg-emerald-500',
-    accent: 'bg-accent',
-    blue: 'bg-blue-500',
-    indigo: 'bg-indigo-500',
+  const colorMap = {
+    cyan: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/30',
+    amber: 'bg-amber-500/10 text-amber-400 border-amber-500/30',
+    emerald: 'bg-emerald-500/10 text-emerald-400 border-emerald-500/30',
+    violet: 'bg-violet-500/10 text-violet-400 border-violet-500/30',
   };
 
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.8, delay: 0.6 }}
-      className="mt-20 grid gap-4 sm:grid-cols-2 lg:grid-cols-4"
-    >
-      {stats.map((stat, index) => (
+    <div className="mt-14 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {stats.map((stat) => (
         <motion.div
           key={stat.label}
-          initial={false}
-          animate={{ opacity: 1, scale: 1 }}
-          transition={{ delay: 0.7 + index * 0.1, type: 'spring' }}
-          className="glass rounded-xl p-5 text-center transition-all duration-300 hover:shadow-lg hover:-translate-y-1"
-          whileHover={{ scale: 1.03 }}
+          whileHover={{ y: -3, scale: 1.02 }}
+          transition={{ duration: 0.2 }}
+          className="relative rounded-2xl p-5 bg-surface-card/80 border border-border-default backdrop-blur-md shadow-md hover:border-cyan-500/30 transition-all"
         >
-          <div className={`mx-auto mb-3 flex h-10 w-10 items-center justify-center rounded-lg ${colorClasses[stat.color as keyof typeof colorClasses]} shadow-md`}>
-            <stat.icon size={20} className="text-white" />
+          <div className="flex items-center justify-between mb-3">
+            <div className={`flex h-10 w-10 items-center justify-center rounded-xl border ${colorMap[stat.color as keyof typeof colorMap]}`}>
+              <stat.icon size={18} />
+            </div>
+            <span className="text-[10px] font-mono font-semibold px-2 py-0.5 rounded-md bg-surface-hover text-text-secondary border border-border-default">
+              {stat.growth}
+            </span>
           </div>
           <AnimatedCounter value={stat.value} suffix={stat.suffix} />
-          <p className="mt-1 text-xs font-medium text-text-secondary">{stat.label}</p>
+          <p className="mt-1 text-xs font-semibold text-text-secondary tracking-wide">{stat.label}</p>
         </motion.div>
       ))}
-    </motion.div>
+    </div>
   );
 }
 
 function FeaturedLocations() {
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 0.8 }}
-      className="mt-16"
-    >
-      <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-4">
-        Featured Locations
-      </p>
-      <div className="flex flex-wrap gap-3">
+    <div className="mt-12">
+      <div className="flex items-center justify-between mb-4">
+        <p className="text-xs font-mono font-bold uppercase tracking-widest text-text-tertiary flex items-center gap-2">
+          <Sparkles size={13} className="text-accent" />
+          High-Velocity Hotspots
+        </p>
+        <span className="text-[11px] text-text-tertiary font-mono">Real-time Demand Matrix</span>
+      </div>
+      <div className="flex flex-wrap gap-2.5">
         {featuredLocations.map((loc) => (
-          <motion.button
+          <button
             key={loc.name}
             type="button"
-            className="glass px-4 py-2 rounded-lg text-sm font-medium text-text-primary hover:bg-white/10 transition-all"
-            whileHover={{ scale: 1.05, backgroundColor: 'rgba(255,255,255,0.15)' }}
-            whileTap={{ scale: 0.95 }}
+            className="group px-3.5 py-2 rounded-xl text-xs font-medium text-text-primary bg-surface-card border border-border-default hover:border-accent/40 hover:bg-surface-hover transition-all flex items-center gap-2"
           >
-            {loc.name}
-            <span className="ml-2 text-xs text-accent">{loc.count} listings</span>
-          </motion.button>
+            <span>{loc.name}</span>
+            <span className="text-[10px] font-mono px-1.5 py-0.2 rounded bg-surface-hover text-accent font-bold">
+              {loc.count} listings
+            </span>
+            <span className="text-[10px] font-mono text-emerald-500 flex items-center font-bold">
+              {loc.trend}
+              <ArrowUpRight size={10} />
+            </span>
+          </button>
         ))}
       </div>
-    </motion.div>
+    </div>
   );
 }
 
 function ScrollIndicator() {
   return (
-    <motion.div
-      initial={false}
-      animate={{ opacity: 1 }}
-      transition={{ delay: 1.2 }}
-      className="absolute bottom-8 left-1/2 -translate-x-1/2"
-    >
-      <motion.button
+    <div className="mt-12 flex justify-center">
+      <button
         type="button"
         onClick={() => {
           const el = document.getElementById('listings');
           el?.scrollIntoView({ behavior: 'smooth' });
         }}
-        className="flex flex-col items-center gap-2 text-text-secondary hover:text-accent transition-colors"
-        animate={{ y: [0, 10, 0] }}
-        transition={{ duration: 2, repeat: Infinity }}
+        className="flex flex-col items-center gap-2 text-text-tertiary hover:text-accent transition-colors group"
       >
-        <span className="text-xs font-medium">Explore Properties</span>
-        <ChevronDown size={20} />
-      </motion.button>
-    </motion.div>
+        <span className="text-xs font-mono uppercase tracking-widest">Explore Neural Property Grid</span>
+        <ChevronDown size={18} className="group-hover:translate-y-1 transition-transform animate-bounce" />
+      </button>
+    </div>
   );
 }
 
 export function HeroSection() {
   const { scrollY } = useScroll();
-  const backgroundY = useTransform(scrollY, [0, 500], [0, 150]);
+  const backgroundY = useTransform(scrollY, [0, 500], [0, 100]);
 
   return (
-    <section className="relative flex min-h-[85vh] flex-col justify-center pt-24 sm:pt-28 pb-16 overflow-hidden">
+    <section className="relative flex min-h-[90vh] flex-col justify-center pt-28 sm:pt-32 pb-16 overflow-hidden bg-grid-cyber">
+      {/* Dynamic Ambient Background Elements */}
       <motion.div
         style={{ y: backgroundY }}
-        className="absolute inset-0 z-0 pointer-events-none"
+        className="absolute inset-0 z-0 pointer-events-none overflow-hidden"
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-surface via-surface-elevated to-surface" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(217,119,6,0.08),transparent_50%)]" />
-        <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,rgba(37,99,235,0.08),transparent_50%)]" />
-        
-        <motion.div
-          className="absolute top-20 -left-40 h-96 w-96 rounded-full bg-accent/10 blur-3xl"
-          animate={{ scale: [1, 1.2, 1], x: [-15, 15, -15] }}
-          transition={{ duration: 15, repeat: Infinity }}
-        />
-        <motion.div
-          className="absolute -bottom-40 -right-20 h-96 w-96 rounded-full bg-primary/10 blur-3xl"
-          animate={{ scale: [1.1, 1, 1.1], y: [-15, 15, -15] }}
-          transition={{ duration: 12, repeat: Infinity }}
-        />
+        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[500px] w-[800px] rounded-full bg-gradient-to-tr from-cyan-500/10 via-amber-500/5 to-transparent blur-[120px]" />
+        <div className="absolute top-10 -left-20 h-72 w-72 rounded-full bg-amber-500/10 blur-[100px]" />
+        <div className="absolute bottom-0 -right-20 h-80 w-80 rounded-full bg-cyan-500/10 blur-[100px]" />
       </motion.div>
 
-      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8 py-8">
+      <div className="relative z-10 mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-8">
+        <LiveTicker />
+
         <div className="mx-auto max-w-3xl text-center">
-          <motion.div
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-accent border border-accent/20"
-          >
-            <Shield size={14} />
-            Premium Real Estate Platform
-          </motion.div>
+          {/* Eyebrow Pill */}
+          <div className="inline-flex items-center gap-2 rounded-full bg-accent/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-accent border border-accent/25 shadow-sm">
+            <ShieldCheck size={14} className="text-accent" />
+            <span>Autonomous Real Estate Intelligence</span>
+          </div>
 
-          <motion.h1
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="mt-6 text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-tight tracking-tight text-text-primary"
-          >
-            Find Your <span className="bg-gradient-to-r from-accent to-amber-500 bg-clip-text text-transparent">Perfect Property</span>
-          </motion.h1>
+          {/* Futuristic Hero Headline */}
+          <h1 className="mt-6 text-4xl sm:text-6xl font-extrabold leading-[1.1] tracking-tight text-text-primary">
+            The Neural Matrix for{' '}
+            <span className="bg-gradient-to-r from-amber-400 via-amber-500 to-cyan-400 bg-clip-text text-transparent">
+              Luxury Property
+            </span>
+          </h1>
 
-          <motion.p
-            initial={false}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto"
-          >
-            Discover handpicked luxury properties in prime locations worldwide. From exclusive villas to premium apartments with world-class amenities.
-          </motion.p>
+          {/* Subtitle */}
+          <p className="mt-5 text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto font-normal">
+            Precision-engineered real estate with automated valuation models, 3D LiDAR spatial captures, and seamless smart-contract escrow.
+          </p>
         </div>
 
-        <motion.div
-          initial={false}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
-          className="mt-10 mx-auto max-w-5xl"
-        >
+        {/* High-Tech Search Console */}
+        <div className="mt-10 mx-auto max-w-5xl">
           <SearchFilter />
-        </motion.div>
+        </div>
 
-        <div className="mt-8 mx-auto max-w-5xl">
+        {/* Featured Hotspots & Live Telemetry Grid */}
+        <div className="mt-6 mx-auto max-w-5xl">
           <FeaturedLocations />
           <StatsGrid />
         </div>
-      </div>
 
-      <ScrollIndicator />
+        <ScrollIndicator />
+      </div>
     </section>
   );
 }

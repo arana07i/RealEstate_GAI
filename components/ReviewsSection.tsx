@@ -82,28 +82,28 @@ export function ReviewsSection({ listingId }: ReviewsSectionProps) {
 
       <div className="mt-6 space-y-4">
         {displayReviews.map((review) => (
-          <div key={review.id} className="rounded-xl bg-card/80 p-6 ring-1 ring-border/50 dark:bg-muted/80 dark:ring-border/50">
-            <Quote size={24} className="text-accent/30" />
-<span className="text-sm text-muted-foreground">{review.comment}</span>
-               <div className="mt-4 flex items-center justify-between">
-                 <div className="flex items-center gap-3">
-                   {review.user?.avatar_url ? (
-                     <ImageWithFallback src={review.user.avatar_url} alt={review.user.full_name || 'User'} width={32} height={32} className="rounded-full" />
-                   ) : (
-                     <div className="flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary">
-                       <span className="text-sm font-semibold">{review.user?.full_name?.[0] || 'U'}</span>
-                     </div>
-                   )}
-                   <span className="font-medium text-primary">{review.user?.full_name || 'Anonymous'}</span>
-                 </div>
-                 <span className="text-sm text-muted-foreground">
-                   {new Date(review.created_at).toLocaleDateString('en-US', {
-                     month: 'short',
-                     day: 'numeric',
-                     year: 'numeric',
-                   })}
-                 </span>
-               </div>
+          <div key={review.id} className="rounded-2xl border border-border-default/60 bg-surface-card p-6 shadow-sm">
+            <Quote size={20} className="text-accent/40 mb-2" />
+            <p className="text-sm text-text-secondary leading-relaxed">{review.comment}</p>
+            <div className="mt-4 flex items-center justify-between pt-3 border-t border-border-default/40">
+              <div className="flex items-center gap-3">
+                {review.user?.avatar_url ? (
+                  <ImageWithFallback src={review.user.avatar_url} alt={review.user.full_name || 'User'} width={32} height={32} className="rounded-full ring-1 ring-border-default" />
+                ) : (
+                  <div className="flex h-8 w-8 items-center justify-center rounded-full bg-accent/15 text-accent border border-accent/25">
+                    <span className="text-xs font-bold">{review.user?.full_name?.[0] || 'U'}</span>
+                  </div>
+                )}
+                <span className="text-sm font-semibold text-text-primary">{review.user?.full_name || 'Anonymous'}</span>
+              </div>
+              <span className="text-xs text-text-tertiary">
+                {new Date(review.created_at).toLocaleDateString('en-US', {
+                  month: 'short',
+                  day: 'numeric',
+                  year: 'numeric',
+                })}
+              </span>
+            </div>
           </div>
         ))}
       </div>

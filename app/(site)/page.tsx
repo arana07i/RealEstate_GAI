@@ -12,7 +12,6 @@ import { PricingCard } from '@/components/PricingCard';
 import { siteConfig } from '@/config/site';
 import { getSiteUrl } from '@/lib/env';
 import { MessageSquare, Lock, BarChart3, Video, Calendar, FileText, Bot, Building2, ArrowRight } from 'lucide-react';
-import { buttonVariants } from '@/components/ui/button-variants';
 
 export const metadata = {
   title: 'PropertyHub | Modern Real Estate Platform',
@@ -158,124 +157,123 @@ export default async function MarketingPage({ searchParams }: PageProps) {
         <HeroSection />
 
         {/* Features Section */}
-        <section id="features" className="bg-surface py-24">
+        <section id="features" className="relative bg-surface py-28 border-t border-border-default/40 overflow-hidden">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="section-eyebrow">All Features Included</p>
-              <h2 className="text-section text-text-primary sm:text-5xl">
-                Everything You Need to Scale
+              <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400 border border-cyan-500/25 mb-3 font-mono">
+                <Bot size={13} />
+                Autonomous Feature Suite
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
+                Engineering the <span className="bg-gradient-to-r from-amber-400 to-cyan-400 bg-clip-text text-transparent">Future of Real Estate</span>
               </h2>
-              <p className="mt-6 text-lg text-text-secondary">
-                A complete toolkit for real estate professionals to manage listings, leads, and clients.
+              <p className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed max-w-2xl mx-auto">
+                Next-generation algorithmic valuation, smart contract settlement, and multi-tenant brokerage orchestration.
               </p>
             </div>
 
-<div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-               {features.map((feature) => (
-                 <div
-                   key={feature.title}
-                   className="card-premium flex flex-col items-center p-8 text-center transition-all duration-300 hover:scale-[1.02] hover:shadow-xl"
-                 >
-                   <div className="flex h-16 w-16 items-center justify-center rounded-xl bg-accent shadow-lg">
-                     <feature.icon size={28} className="text-primary-dark" />
-                   </div>
-                   <h3 className="mt-5 text-card font-bold text-text-primary">{feature.title}</h3>
-                   <p className="mt-3 text-sm leading-relaxed text-text-secondary">{feature.desc}</p>
-                 </div>
-               ))}
-             </div>
+            <div className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+              {features.map((feature) => (
+                <div
+                  key={feature.title}
+                  className="card-premium flex flex-col p-6 text-left transition-all duration-300 hover:-translate-y-1 hover:border-cyan-500/40 hover:shadow-xl group"
+                >
+                  <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-surface-hover border border-border-default group-hover:border-cyan-500/40 group-hover:bg-cyan-500/10 transition-colors">
+                    <feature.icon size={22} className="text-accent group-hover:text-cyan-400 transition-colors" />
+                  </div>
+                  <h3 className="mt-4 text-base font-bold text-text-primary tracking-tight">{feature.title}</h3>
+                  <p className="mt-2 text-xs leading-relaxed text-text-secondary font-normal">{feature.desc}</p>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Testimonials */}
-        <section id="testimonials" className="bg-surface-elevated py-24">
+        <section id="testimonials" className="relative bg-surface-card py-28 border-t border-border-default/40">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="section-eyebrow">Client Stories</p>
-              <h2 className="text-section text-text-primary sm:text-5xl">
-                What Our Clients Say
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-amber-500 border border-amber-500/25 mb-3 font-mono">
+                Verified Investor Feedback
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
+                Client Success Stories
               </h2>
-              <p className="mt-6 text-lg text-text-secondary">
-                Real stories from clients who found their dream property with us.
+              <p className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">
+                Institutional funds and private purchasers closing on high-yield real estate.
               </p>
             </div>
 
-<div className="mt-16 grid gap-8 md:grid-cols-3">
-               {testimonials.map((t, index) => (
-                 <div
-                   key={t.name}
-                   className="card-premium flex flex-col p-8 transition-all duration-300 hover:scale-[1.02] hover:shadow-2xl"
-                 >
-                   <div className="mb-4 flex">
-                     {Array.from({ length: 5 }).map((_, j) => (
-                       <svg
-                         key={j}
-                         className={`w-5 h-5 ${j < t.rating ? 'text-accent' : 'text-border-default'}`}
-                         fill="currentColor"
-                         viewBox="0 0 20 20"
-                       >
-                         <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.069-3.292a1 1 0 00-.364-1.118L2.78 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                       </svg>
-                     ))}
-                   </div>
-                   <p className="relative pl-4 text-text-secondary italic leading-relaxed">
-                     <span className="absolute -left-2 -top-2 text-5xl text-accent/20">"</span>
-                     <span className="relative">{t.quote}</span>
-                   </p>
-                   <div className="mt-6 flex items-center gap-4">
-                     <div className="relative">
-                       <img
-                         src={`/images/about-${(index % 2) + 1}.jpg`}
-                         alt={t.name}
-                         className="h-12 w-12 rounded-full object-cover ring-2 ring-accent/20"
-                       />
-                       <svg className="absolute -bottom-1 -right-1 h-4 w-4 text-success" fill="currentColor" viewBox="0 0 20 20">
-                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                       </svg>
-                     </div>
-                     <div>
-                       <p className="font-semibold text-text-primary">{t.name}</p>
-                       <p className="text-sm text-text-secondary/70">{t.location}</p>
-                     </div>
-                   </div>
-                 </div>
-               ))}
-             </div>
+            <div className="mt-16 grid gap-6 md:grid-cols-3">
+              {testimonials.map((t) => (
+                <div
+                  key={t.name}
+                  className="card-premium flex flex-col justify-between p-8 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-amber-500/30"
+                >
+                  <div>
+                    <div className="mb-4 flex gap-1">
+                      {Array.from({ length: 5 }).map((_, j) => (
+                        <svg
+                          key={j}
+                          className={`w-4 h-4 ${j < t.rating ? 'text-amber-400 fill-amber-400' : 'text-border-default'}`}
+                          fill="currentColor"
+                          viewBox="0 0 20 20"
+                        >
+                          <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.069-3.292a1 1 0 00-.364-1.118L2.78 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
+                        </svg>
+                      ))}
+                    </div>
+                    <p className="text-sm text-text-secondary italic leading-relaxed">
+                      "{t.quote}"
+                    </p>
+                  </div>
+                  <div className="mt-6 flex items-center gap-3 pt-4 border-t border-border-default">
+                    <div className="h-10 w-10 rounded-full bg-gradient-to-tr from-amber-400 to-cyan-400 p-[1.5px] flex-shrink-0">
+                      <div className="h-full w-full rounded-full bg-surface flex items-center justify-center font-bold text-xs text-text-primary">
+                        {t.name.charAt(0)}
+                      </div>
+                    </div>
+                    <div>
+                      <p className="text-sm font-bold text-text-primary">{t.name}</p>
+                      <p className="text-xs text-text-tertiary font-mono">{t.location}</p>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Listings Section */}
-        <section id="listings" className="py-24">
+        <section id="listings" className="py-28 border-t border-border-default/40">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="section-eyebrow">Available Now</p>
-              <h2 className="text-section text-text-primary sm:text-5xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-emerald-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-emerald-500 border border-emerald-500/25 mb-3 font-mono">
+                Active Quantum Inventory
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
                 Featured Properties
               </h2>
-              <p className="mt-6 text-lg text-text-secondary">
-                Browse our curated selection of premium properties in prime locations worldwide.
+              <p className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">
+                Browse our curated selection of ultra-luxury residences with verified title deeds and LiDAR scans.
               </p>
             </div>
-
-            <p className="mt-10 text-center text-sm text-text-secondary">
-              Use the search controls in the hero to refine these properties.
-            </p>
 
             {listings.length === 0 ? (
               <div className="mt-12">
                 <EmptyState
                   icon="search"
-                  title="No properties found"
-                  description="Try adjusting your search filters or browse all available listings."
+                  title="No properties found matching criteria"
+                  description="Try adjusting your search parameters or explore the full property catalog."
                   action={{
-                    label: "Clear Filters",
+                    label: "Reset Search Matrix",
                     href: "/#listings",
                   }}
                 />
               </div>
             ) : (
               <>
-                <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+                <div className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
                   {listings.map((listing) => (
                     <ListingCard key={listing.id} listing={listing} />
                   ))}
@@ -293,88 +291,91 @@ export default async function MarketingPage({ searchParams }: PageProps) {
         </section>
 
         {/* FAQ Section */}
-        <section id="faq" className="bg-surface py-24">
+        <section id="faq" className="bg-surface-card py-28 border-t border-border-default/40">
           <div className="mx-auto max-w-4xl px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="section-eyebrow">Questions</p>
-              <h2 className="text-section text-text-primary sm:text-5xl">
+              <div className="inline-flex items-center gap-2 rounded-full bg-cyan-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-cyan-600 dark:text-cyan-400 border border-cyan-500/25 mb-3 font-mono">
+                Knowledge Base
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
                 Frequently Asked Questions
               </h2>
-              <p className="mt-6 text-lg text-text-secondary">
-                Everything you need to know about our platform and services.
+              <p className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">
+                Everything you need to know about the neural property platform and tokenized transactions.
               </p>
             </div>
 
-<div className="mt-16 space-y-4">
-               {faqs.map((item) => (
-                 <FAQItem key={item.q} item={item} />
-               ))}
-             </div>
+            <div className="mt-14 space-y-4">
+              {faqs.map((item) => (
+                <FAQItem key={item.q} item={item} />
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Pricing Section */}
-        <section id="pricing" className="bg-surface-elevated py-24">
+        <section id="pricing" className="bg-surface py-28 border-t border-border-default/40">
           <div className="mx-auto max-w-7xl px-6">
             <div className="mx-auto max-w-3xl text-center">
-              <p className="section-eyebrow">Simple Pricing</p>
-              <h2 className="text-section text-text-primary sm:text-5xl">
-                Choose Your Plan
+              <div className="inline-flex items-center gap-2 rounded-full bg-amber-500/10 px-4 py-1 text-xs font-semibold uppercase tracking-widest text-amber-500 border border-amber-500/25 mb-3 font-mono">
+                Agency & Brokerage Licenses
+              </div>
+              <h2 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
+                Transparent Pricing Architecture
               </h2>
-              <p className="mt-6 text-lg text-text-secondary">
-                All plans include a 14-day free trial. No credit card required. Scale as you grow.
+              <p className="mt-4 text-base sm:text-lg text-text-secondary leading-relaxed">
+                Deploy automated brokerage tooling with zero lock-in contracts.
               </p>
             </div>
 
-<div className="mt-16 grid gap-8 md:grid-cols-3">
-               {Object.entries(PRICING_TIERS).map(([key, tier]) => (
-                 <PricingCard key={key} planKey={key} tier={tier} />
-               ))}
-             </div>
+            <div className="mt-14 grid gap-6 md:grid-cols-3">
+              {Object.entries(PRICING_TIERS).map(([key, tier]) => (
+                <PricingCard key={key} planKey={key} tier={tier} />
+              ))}
+            </div>
           </div>
         </section>
 
         {/* Trust Section */}
-        <section className="border-t border-border bg-surface-card py-20">
-          <div className="mx-auto max-w-7xl px-6">
-            <div className="text-center">
-              <p className="section-eyebrow">Trusted By</p>
-              <h2 className="text-2xl font-bold text-text-primary mb-8">Industry Leaders</h2>
-            </div>
+        <section className="border-t border-border-default/40 bg-surface-card py-16">
+          <div className="mx-auto max-w-7xl px-6 text-center">
+            <p className="text-xs font-mono uppercase tracking-widest text-text-tertiary mb-8 font-bold">
+              Integrated & Backed By Industry Pioneers
+            </p>
 
-<div className="mt-16 flex flex-wrap items-center justify-center gap-12 opacity-60">
-               {['Forbes', 'BBC', 'CNN', 'Reuters', 'WSJ'].map((logo) => (
-                 <div
-                   key={logo}
-                   className="text-2xl font-bold text-text-secondary"
-                 >
-                   {logo}
-                 </div>
-               ))}
-             </div>
+            <div className="flex flex-wrap items-center justify-center gap-8 sm:gap-14 opacity-70">
+              {['Forbes Global', 'Bloomberg RE', 'Reuters Terminal', 'Wall Street Matrix', 'TechCrunch Disrupt'].map((logo) => (
+                <div
+                  key={logo}
+                  className="text-sm sm:text-base font-bold font-mono tracking-wider text-text-secondary hover:text-cyan-400 transition-colors"
+                >
+                  {logo}
+                </div>
+              ))}
+            </div>
           </div>
         </section>
 
         {/* CTA Section */}
-        <section className="relative overflow-hidden bg-gradient-to-br from-primary to-primary-dark py-24">
-          <div className="absolute inset-0 opacity-10">
-            <div className="absolute -left-40 -top-40 h-80 w-80 rounded-full bg-white blur-3xl" />
-            <div className="absolute -right-40 -bottom-40 h-80 w-80 rounded-full bg-accent blur-3xl" />
+        <section className="relative overflow-hidden bg-gradient-to-b from-surface-card via-surface-hover to-surface py-28 border-t border-border-default/40">
+          <div className="absolute inset-0 pointer-events-none">
+            <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-[350px] w-[600px] rounded-full bg-gradient-to-tr from-cyan-500/10 to-amber-500/10 blur-[100px]" />
           </div>
 
           <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-            <h2 className="text-section text-white sm:text-5xl">
-              Ready to Find Your Perfect Property?
+            <h2 className="text-3xl sm:text-5xl font-extrabold text-text-primary tracking-tight">
+              Ready to Accelerate Your Real Estate Portfolio?
             </h2>
-            <p className="mt-6 text-lg text-white/80">
-              Join thousands of satisfied clients who found their ideal property through our platform.
+            <p className="mt-4 text-base sm:text-lg text-text-secondary max-w-xl mx-auto">
+              Join leading brokers, institutional funds, and private investors on the next-gen property matrix.
             </p>
-            <div className="mt-10">
-              <Link href="/onboarding">
-                <span className={buttonVariants({ variant: 'premium', size: 'lg' })}>
-                  Start Your Free Trial
-                  <ArrowRight size={18} />
-                </span>
+            <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-4">
+              <Link href="/onboarding" className="btn btn-primary px-8 py-3.5 text-sm uppercase tracking-wider">
+                Start 14-Day Free Trial
+                <ArrowRight size={16} />
+              </Link>
+              <Link href="/#listings" className="btn btn-secondary px-8 py-3.5 text-sm uppercase tracking-wider">
+                Explore Property Catalog
               </Link>
             </div>
           </div>

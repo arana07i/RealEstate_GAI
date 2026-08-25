@@ -213,130 +213,139 @@ const ListingCard = ({ listing, onFavoriteToggle }: ListingCardProps) => {
           )}
         </div>
 
-<motion.div
-           initial={{ opacity: 0, y: 10 }}
-           animate={{ opacity: 1, y: 0 }}
-           transition={{ delay: 0.1 }}
-           className="p-6"
-         >
-           <div className="flex items-center justify-between gap-2">
-             <p className="text-sm font-semibold uppercase tracking-wider text-accent">{listing.location}</p>
-             {listing.verified && (
-               <BadgeCheck size={16} className="text-success" aria-label="Verified property" />
-             )}
-           </div>
-
-           <h3 className="mt-2 text-card font-bold text-text-primary line-clamp-1">{listing.title}</h3>
-
-           <div className="mt-3 flex items-center gap-4 text-sm text-text-secondary">
-             {listing.bedrooms != null && (
-               <span className="flex items-center gap-1.5">
-                 <Bed size={16} aria-label={`${listing.bedrooms} bedrooms`} />
-                 <span aria-hidden="true">{listing.bedrooms}</span>
-               </span>
-             )}
-             {listing.bathrooms != null && (
-               <span className="flex items-center gap-1.5">
-                 <Bath size={16} aria-label={`${listing.bathrooms} bathrooms`} />
-                 <span aria-hidden="true">{listing.bathrooms}</span>
-               </span>
-             )}
-             {listing.area_sqft != null && (
-               <span className="flex items-center gap-1.5">
-                 <Square size={16} aria-label={`${listing.area_sqft} square feet`} />
-                 <span aria-hidden="true">{listing.area_sqft.toLocaleString('en-US')} sq ft</span>
-               </span>
-             )}
-           </div>
-
-          {listing.property_score != null && !isSold && (
-            <div className="mt-3 flex items-center gap-2">
-              <div className="flex-1 h-2 bg-surface-hover rounded-full overflow-hidden">
-                <motion.div
-                  className="h-full bg-gradient-to-r from-accent to-accent-hover"
-                  style={{ width: `${listing.property_score}%` }}
-                  initial={{ width: 0 }}
-                  animate={{ width: `${listing.property_score}%` }}
-                  transition={{ duration: 0.8, ease: "easeOut" }}
-                />
-              </div>
-              <span className="text-xs font-medium text-text-secondary">{listing.property_score}/100</span>
+          <motion.div
+            initial={{ opacity: 0, y: 10 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.1 }}
+            className="p-5 sm:p-6"
+          >
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[11px] font-mono font-bold uppercase tracking-wider text-cyan-600 dark:text-cyan-400 bg-cyan-500/10 px-2.5 py-0.5 rounded-md border border-cyan-500/20">
+                {listing.location}
+              </span>
+              {listing.verified && (
+                <div className="flex items-center gap-1 text-[11px] font-mono font-semibold text-emerald-500">
+                  <BadgeCheck size={14} className="text-emerald-500" />
+                  <span>AUTHENTICATED</span>
+                </div>
+              )}
             </div>
-          )}
 
-          <div className="mt-3 flex flex-wrap gap-2 text-sm">
-            {listing.nearby_schools_count != null && listing.nearby_schools_count > 0 && (
-              <span className="flex items-center gap-1.5 text-text-secondary">
-                <GraduationCap size={16} className="text-blue-500" />
-                {listing.nearby_schools_count} school{listing.nearby_schools_count !== 1 ? 's' : ''} nearby
-              </span>
-            )}
-            {listing.distance_to_metro != null && (
-              <span className="flex items-center gap-1.5 text-text-secondary">
-                <Train size={16} className="text-success" />
-                {listing.distance_to_metro} km to metro
-              </span>
-            )}
-          </div>
+            <h3 className="mt-2.5 text-base sm:text-lg font-bold text-text-primary group-hover:text-cyan-500 dark:group-hover:text-cyan-300 transition-colors line-clamp-1">
+              {listing.title}
+            </h3>
 
-          <div className="mt-4 flex items-center justify-between border-t border-border pt-4">
-            <div>
-              <span className="text-xl font-bold text-accent">{formatPrice(listing.price)}</span>
-              {priceChanged && listing.previous_price && (
-                <span className="flex items-center gap-1.5 text-sm text-text-secondary mt-1">
-                  <TrendingUp size={16} className={priceChangeDirection === 'up' ? 'text-error' : 'text-success'} />
-                  was {formatPrice(listing.previous_price)}
+            <div className="mt-3.5 flex items-center gap-4 text-xs font-mono text-text-secondary">
+              {listing.bedrooms != null && (
+                <span className="flex items-center gap-1.5 bg-surface-hover px-2 py-1 rounded-md border border-border-default">
+                  <Bed size={14} className="text-cyan-500" />
+                  <span>{listing.bedrooms} Beds</span>
                 </span>
               )}
-              <span className="block text-sm text-text-secondary mt-1">{formatMortgage(listing.price)} est.</span>
+              {listing.bathrooms != null && (
+                <span className="flex items-center gap-1.5 bg-surface-hover px-2 py-1 rounded-md border border-border-default">
+                  <Bath size={14} className="text-cyan-500" />
+                  <span>{listing.bathrooms} Baths</span>
+                </span>
+              )}
+              {listing.area_sqft != null && (
+                <span className="flex items-center gap-1.5 bg-surface-hover px-2 py-1 rounded-md border border-border-default">
+                  <Square size={14} className="text-amber-500" />
+                  <span>{listing.area_sqft.toLocaleString('en-US')} sqft</span>
+                </span>
+              )}
             </div>
-            <span className="text-sm font-medium text-accent opacity-0 transition-opacity group-hover:opacity-100">
-              View Details →
-            </span>
-          </div>
 
-          {listing.agent_availability && !isSold && (
-            <div className="mt-4 pt-4 border-t border-border">
-              <div className="flex items-center justify-between">
-                <div className="flex items-center gap-3">
-                  {listing.agent_avatar && (
-                    <ImageWithFallback
-                      src={listing.agent_avatar}
-                      alt={listing.agent_name || 'Agent'}
-                      width={32}
-                      height={32}
-                      className="rounded-full"
-                    />
-                  )}
-                  <div>
-                    <p className="text-sm font-medium text-text-primary">{listing.agent_name || 'Agent'}</p>
-                    <span
-                      className={`text-xs capitalize ${
-                        listing.agent_availability === 'available'
-                          ? 'text-success'
-                          : listing.agent_availability === 'by_appointment'
-                            ? 'text-warning'
-                            : 'text-text-secondary'
-                      }`}
-                    >
-                      {listing.agent_availability}
-                    </span>
-                  </div>
+            {listing.property_score != null && !isSold && (
+              <div className="mt-3.5 flex items-center gap-2">
+                <div className="flex-1 h-1.5 bg-surface-hover rounded-full overflow-hidden border border-border-default">
+                  <motion.div
+                    className="h-full bg-gradient-to-r from-cyan-400 via-teal-400 to-amber-400"
+                    style={{ width: `${listing.property_score}%` }}
+                    initial={{ width: 0 }}
+                    animate={{ width: `${listing.property_score}%` }}
+                    transition={{ duration: 0.8, ease: "easeOut" }}
+                  />
                 </div>
-                <motion.button
-                  type="button"
-                  onClick={(e) => e.preventDefault()}
-                  className="flex h-9 w-9 items-center justify-center rounded-full bg-accent/10 text-accent hover:bg-accent hover:text-primary-dark transition-colors"
-                  aria-label="Contact agent"
-                  whileHover={{ scale: 1.1, rotate: 5 }}
-                  whileTap={{ scale: 0.9 }}
-                >
-                  <Phone size={16} />
-                </motion.button>
+                <span className="text-[11px] font-mono font-bold text-text-secondary">{listing.property_score}/100 INDEX</span>
               </div>
+            )}
+
+            <div className="mt-3 flex flex-wrap gap-2 text-xs">
+              {listing.nearby_schools_count != null && listing.nearby_schools_count > 0 && (
+                <span className="flex items-center gap-1 text-[11px] font-mono text-text-secondary">
+                  <GraduationCap size={13} className="text-cyan-500" />
+                  {listing.nearby_schools_count} Academic Zone{listing.nearby_schools_count !== 1 ? 's' : ''}
+                </span>
+              )}
+              {listing.distance_to_metro != null && (
+                <span className="flex items-center gap-1 text-[11px] font-mono text-text-secondary">
+                  <Train size={13} className="text-emerald-500" />
+                  {listing.distance_to_metro} km Transit Node
+                </span>
+              )}
             </div>
-          )}
-        </motion.div>
+
+            <div className="mt-4 flex items-center justify-between border-t border-border-default/80 pt-4">
+              <div>
+                <span className="text-xl font-extrabold text-amber-500 dark:text-amber-400 font-mono tracking-tight">
+                  {formatPrice(listing.price)}
+                </span>
+                {priceChanged && listing.previous_price && (
+                  <span className="flex items-center gap-1 text-xs text-text-secondary mt-0.5 font-mono">
+                    <TrendingUp size={13} className={priceChangeDirection === 'up' ? 'text-red-500' : 'text-emerald-500'} />
+                    prev {formatPrice(listing.previous_price)}
+                  </span>
+                )}
+                <span className="block text-[11px] font-mono text-text-tertiary mt-0.5">{formatMortgage(listing.price)}</span>
+              </div>
+              <span className="text-xs font-mono font-bold text-cyan-600 dark:text-cyan-400 flex items-center gap-1 group-hover:translate-x-1 transition-transform">
+                Explore HUD →
+              </span>
+            </div>
+
+            {listing.agent_availability && !isSold && (
+              <div className="mt-3.5 pt-3 border-t border-border-default/60">
+                <div className="flex items-center justify-between">
+                  <div className="flex items-center gap-2.5">
+                    {listing.agent_avatar && (
+                      <ImageWithFallback
+                        src={listing.agent_avatar}
+                        alt={listing.agent_name || 'Agent'}
+                        width={28}
+                        height={28}
+                        className="rounded-full ring-1 ring-cyan-500/30"
+                      />
+                    )}
+                    <div>
+                      <p className="text-xs font-semibold text-text-primary">{listing.agent_name || 'Verified Broker'}</p>
+                      <span
+                        className={`text-[10px] font-mono capitalize ${
+                          listing.agent_availability === 'available'
+                            ? 'text-emerald-500 font-bold'
+                            : listing.agent_availability === 'by_appointment'
+                              ? 'text-amber-500 font-bold'
+                              : 'text-text-tertiary'
+                        }`}
+                      >
+                        {listing.agent_availability}
+                      </span>
+                    </div>
+                  </div>
+                  <motion.button
+                    type="button"
+                    onClick={(e) => e.preventDefault()}
+                    className="flex h-8 w-8 items-center justify-center rounded-lg bg-surface-hover text-cyan-500 hover:bg-cyan-500 hover:text-black border border-border-default transition-colors"
+                    aria-label="Contact agent"
+                    whileHover={{ scale: 1.05 }}
+                    whileTap={{ scale: 0.95 }}
+                  >
+                    <Phone size={14} />
+                  </motion.button>
+                </div>
+              </div>
+            )}
+          </motion.div>
       </Link>
     </motion.article>
   );

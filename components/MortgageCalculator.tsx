@@ -35,12 +35,12 @@ export function MortgageCalculator({ price = 0, className = '' }: MortgageCalcul
 
   return (
     <div className={`mt-12 ${className}`}>
-      <h2 className="text-xl font-semibold text-primary">Mortgage Calculator</h2>
-      <Card className="mt-6">
-        <CardContent className="pt-6">
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      <h2 className="text-xl font-semibold text-text-primary mb-5">Mortgage Calculator</h2>
+      <Card variant="premium" className="p-6">
+        <CardContent className="p-0">
+          <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
             <div>
-              <label htmlFor="propertyPrice" className="block text-sm font-medium text-muted-foreground dark:text-muted-foreground">
+              <label htmlFor="propertyPrice" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
                 Property Price
               </label>
               <input
@@ -49,11 +49,11 @@ export function MortgageCalculator({ price = 0, className = '' }: MortgageCalcul
                 value={propertyPrice}
                 onChange={(e) => setPropertyPrice(Number(e.target.value))}
                 min="0"
-                className="input mt-2"
+                className="input w-full rounded-xl bg-surface-elevated border border-border-default px-3.5 py-2.5 text-sm text-text-primary focus:border-accent focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="downPayment" className="block text-sm font-medium text-muted-foreground dark:text-muted-foreground">
+              <label htmlFor="downPayment" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
                 Down Payment (%)
               </label>
               <input
@@ -63,11 +63,11 @@ export function MortgageCalculator({ price = 0, className = '' }: MortgageCalcul
                 onChange={(e) => setDownPayment(Number(e.target.value))}
                 min="0"
                 max="100"
-                className="input mt-2"
+                className="input w-full rounded-xl bg-surface-elevated border border-border-default px-3.5 py-2.5 text-sm text-text-primary focus:border-accent focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="interestRate" className="block text-sm font-medium text-muted-foreground dark:text-muted-foreground">
+              <label htmlFor="interestRate" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
                 Interest Rate (%)
               </label>
               <input
@@ -78,11 +78,11 @@ export function MortgageCalculator({ price = 0, className = '' }: MortgageCalcul
                 min="0"
                 max="20"
                 step="0.1"
-                className="input mt-2"
+                className="input w-full rounded-xl bg-surface-elevated border border-border-default px-3.5 py-2.5 text-sm text-text-primary focus:border-accent focus:outline-none"
               />
             </div>
             <div>
-              <label htmlFor="tenure" className="block text-sm font-medium text-muted-foreground dark:text-muted-foreground">
+              <label htmlFor="tenure" className="block text-xs font-semibold uppercase tracking-wider text-text-secondary mb-2">
                 Tenure (years)
               </label>
               <input
@@ -92,23 +92,23 @@ export function MortgageCalculator({ price = 0, className = '' }: MortgageCalcul
                 onChange={(e) => setTenure(Number(e.target.value))}
                 min="1"
                 max="30"
-                className="input mt-2"
+                className="input w-full rounded-xl bg-surface-elevated border border-border-default px-3.5 py-2.5 text-sm text-text-primary focus:border-accent focus:outline-none"
               />
             </div>
           </div>
 
-          <div className="mt-6 grid gap-4 rounded-xl bg-accent/10 p-5 dark:bg-accent/20 sm:grid-cols-3">
-            <div className="text-center">
-<p className="text-sm text-muted-foreground mb-1.5">Monthly Payment</p>
-               <p className="text-2xl font-bold text-primary">{formatPrice(calculations.monthlyPayment)}/mo</p>
-             </div>
-             <div className="text-center">
-               <p className="text-sm text-muted-foreground mb-1.5">Total Interest</p>
-               <p className="text-2xl font-bold text-primary">{formatPrice(calculations.totalInterest)}</p>
-             </div>
-             <div className="text-center">
-               <p className="text-sm text-muted-foreground mb-1.5">Total Payment</p>
-              <p className="text-2xl font-bold text-primary">{formatPrice(calculations.totalPayment)}</p>
+          <div className="mt-6 grid gap-4 rounded-xl border border-accent/20 bg-accent/5 p-5 sm:grid-cols-3">
+            <div className="text-center p-3 rounded-lg bg-surface-card/60">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1">Monthly Payment</p>
+              <p className="text-xl font-extrabold text-accent">{formatPrice(calculations.monthlyPayment)}/mo</p>
+            </div>
+            <div className="text-center p-3 rounded-lg bg-surface-card/60">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1">Total Interest</p>
+              <p className="text-xl font-extrabold text-text-primary">{formatPrice(calculations.totalInterest)}</p>
+            </div>
+            <div className="text-center p-3 rounded-lg bg-surface-card/60">
+              <p className="text-xs font-semibold uppercase tracking-wider text-text-secondary mb-1">Total Payment</p>
+              <p className="text-xl font-extrabold text-text-primary">{formatPrice(calculations.totalPayment)}</p>
             </div>
           </div>
         </CardContent>

@@ -4,7 +4,7 @@ import { applySecurityHeaders } from '@/lib/security-middleware';
 
 export async function middleware(request: NextRequest) {
   const response = await updateSession(request);
-  return applySecurityHeaders(response);
+  return applySecurityHeaders(response, { allowIframe: true });
 }
 
 export const config = {

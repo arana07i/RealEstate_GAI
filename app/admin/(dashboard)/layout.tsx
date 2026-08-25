@@ -61,10 +61,10 @@ export default async function AdminDashboardLayout({ children }: { children: Rea
     }
 
     return (
-      <div className="min-h-screen bg-background dark:bg-muted">
+      <div className="min-h-screen bg-surface text-text-primary">
         <div className="lg:flex">
           <AdminNav />
-          <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8">
+          <main className="flex-1 px-4 py-6 lg:px-8 lg:py-8 min-w-0">
             <RoleProvider initialRole={role} initialPermissions={permissions}>
               {children}
             </RoleProvider>
